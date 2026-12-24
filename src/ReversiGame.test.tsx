@@ -1,12 +1,12 @@
 import { StrictMode } from 'react';
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { applyLang, loadSession } from './arcade';
 import { ReversiGame } from './ReversiGame';
 import { play } from './logic/game';
 import { reversiScore } from './logic/scoring';
 import { SESSION_SCHEMA } from './logic/session';
-import { cell, key, lastMoveFixture, OPENING, passFixture, randomGame, saveGame } from './test/reversi';
+import { cell, key, lastMoveFixture, movePassesFixture, OPENING, passFixture, randomGame, saveGame } from './test/reversi';
 
 beforeEach(() => {
   localStorage.clear();
@@ -219,7 +219,7 @@ describe('Reversi saved games and passes', () => {
     saveGame('easy', 'dark', fixture);
     render(<ReversiGame />);
     click('Resume');
-    expect(banner()).toBe('Dark passes: no legal move.');
+    expect(banner()).toBe(''); // a saved position is not a new pass
     expect(stats()).toMatch(/AI is thinking/);
     act(() => void vi.advanceTimersByTime(5000));
     expect(moves()).toBe(fixture.history.length + 1);
@@ -233,11 +233,35 @@ describe('Reversi saved games and passes', () => {
     saveGame('hard', 'dark', fixture);
     const { container } = render(<ReversiGame />);
     click('Resume');
-    expect(banner()).toBe('Light passes: no legal move.');
+    expect(banner()).toBe('');
     expect(stats()).toMatch(/Your turn/);
     act(() => void vi.advanceTimersByTime(3000));
     expect(moves()).toBe(fixture.history.length);
     expect(container.querySelectorAll('[data-legal]').length).toBeGreaterThan(0);
+  });
+
+  it('shows the pass banner once per new pass, not again after a pause or a resume', () => {
+    const { state, sq } = movePassesFixture('light');
+    expect(state.toMove).toBe('dark');
+    saveGame('hard', 'dark', state);
+    const { container } = render(<ReversiGame />);
+    click('Resume');
+    const r = Math.floor(sq / 8);
+    const c = sq % 8;
+    tap(cell(container, r, c));
+    expect(banner()).toBe('Light passes: no legal move.');
+    act(() => void vi.advanceTimersByTime(1600));
+    expect(banner()).toBe('');
+    act(() => key('p')); // pause
+    act(() => key('p')); // resume
+    expect(banner()).toBe('');
+    // A save of that very position resumes without a stale banner too.
+    act(() => key('p'));
+    act(() => void vi.advanceTimersByTime(2500));
+    cleanup();
+    render(<ReversiGame />);
+    click('Resume');
+    expect(banner()).toBe('');
   });
 
   it('autosaves after the first move and drops the save on a fresh game', () => {

@@ -70,3 +70,19 @@ export function lastMoveFixture(): { state: GameState; sq: number } {
   }
   throw new Error('no last-move fixture found');
 }
+
+/** A running game and one legal move after which `side` has to pass (the mover keeps the turn). */
+export function movePassesFixture(side: Side): { state: GameState; sq: number } {
+  for (let seed = 1; seed < 20000; seed++) {
+    const rng = seededRng(seed);
+    let g = newGame();
+    while (!g.result) {
+      const legal = legalMoves(g.board, g.toMove);
+      const sq = legal[Math.floor(rng() * legal.length)];
+      const next = play(g, sq);
+      if (next.passed === side && !next.result && g.toMove !== side) return { state: g, sq };
+      g = next;
+    }
+  }
+  throw new Error(`no ${side} pass-after-move fixture found`);
+}

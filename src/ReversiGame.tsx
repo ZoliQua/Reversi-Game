@@ -178,8 +178,17 @@ export function ReversiGame(props: ArcadeGameProps = {}) {
   useAITurn(play, dispatch, running);
 
   // A side that has to pass gets a text banner for a moment; the next move may follow at once.
+  // Shown once per pass: a pause, a resume or a restored save of the same position never re-shows it.
+  const bannerShownAt = useRef(boot.play.game.passed ? boot.play.game.history.length : -1);
   useEffect(() => {
-    if (running && game.passed) setBanner({ side: game.passed, at: moveCount });
+    if (!game.passed) {
+      bannerShownAt.current = -1;
+      return;
+    }
+    if (running && bannerShownAt.current !== moveCount) {
+      bannerShownAt.current = moveCount;
+      setBanner({ side: game.passed, at: moveCount });
+    }
   }, [running, game.passed, moveCount]);
   useEffect(() => {
     if (!banner) return;
@@ -195,6 +204,7 @@ export function ReversiGame(props: ArcadeGameProps = {}) {
     setShowResult(false);
     setHideResult(false);
     setBanner(null);
+    bannerShownAt.current = -1;
     setFocusSq(HOME_SQ);
     setRunKey((n) => n + 1);
   }, []);
