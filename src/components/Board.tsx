@@ -1,4 +1,5 @@
 import { memo, useEffect, useRef, type MouseEvent } from 'react';
+import { useDental } from '../arcade';
 import type { Board as BoardState, Side } from '../logic/board';
 import { DiscView } from './DiscView';
 import styles from '../ReversiGame.module.css';
@@ -30,6 +31,7 @@ const sqOf = (el: EventTarget | null): number | null => {
 /** The 8×8 board: every square is a button; legal ones carry a dot, the last move corner brackets. */
 function BoardView(p: BoardProps) {
   const rootRef = useRef<HTMLDivElement>(null);
+  const [dental] = useDental();
 
   useEffect(() => {
     if (p.focusTick === 0) return;
@@ -74,7 +76,7 @@ function BoardView(p: BoardProps) {
   }
 
   return (
-    <div ref={rootRef} className={styles.board} role="group" aria-label={p.label} data-testid="reversi-board" onClick={onClick}>
+    <div ref={rootRef} className={styles.board} role="group" aria-label={p.label} data-testid="reversi-board" data-dental={dental ? 'true' : 'false'} onClick={onClick}>
       {cells}
     </div>
   );

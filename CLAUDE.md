@@ -8,7 +8,7 @@
 * **Package manager**: npm. **Node**: >=20.
 * **Scripts**: `dev`, `build` (`tsc -b && vite build`), `typecheck`, `lint`, `test` (Vitest, jsdom), `check` (lint → typecheck → test → build, same as CI).
 * **Engine** (`src/logic/`, pure, no React): `board.ts` (`Side`, `Cell`, `Board` of 64 cells indexed `r * 8 + c`, `initialBoard`, `flipsFor`, `legalMoves`, `counts`), `game.ts` (`GameState`, `newGame`, `play`: flips, passes, game end). Dark moves first; a side without a legal move passes, and the game ends at once when neither side can move.
-* **UI**: `ReversiGame.tsx` (placeholder until the UI task).
+* **UI**: `ReversiGame.tsx` (board, setup, passes, AI turns, save/resume), `rules.tsx` (Rules dialog and flip diagram), `demo/ReversiDemo.tsx` (attract mode), `components/DiscView.tsx` (disc and tooth skins).
 * **Languages**: en / hu / de through the kit's `useMessages`; dental mode via `useDental()`. Never colour-only meaning.
 * **Communication**: respond to the user in **Hungarian** in chat, even though this file and the codebase are in English.
 

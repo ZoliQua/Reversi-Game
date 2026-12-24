@@ -43,6 +43,11 @@
   margin-top: 8px;
 }
 
+.settings {
+  display: grid;
+  gap: 8px;
+}
+
 .save {
   margin-top: 10px;
   min-height: 16px;
@@ -105,6 +110,12 @@
   border-radius: 6px;
   background: var(--line);
   box-sizing: border-box;
+}
+
+/* Dental mode: a clinic-blue board; the discs change shape too (teeth), so this is only a skin. */
+.board[data-dental='true'] {
+  --felt: #3d8a96;
+  --line: #2a6470;
 }
 
 .cell {
@@ -206,4 +217,16 @@
   .boardWrap {
     width: 100%;
   }
+}
+
+/* ── Landing-page demo ──────────────────────────────────────── */
+/* The portal card is 16 : 10: the demo is a size container, and the square board follows its height. */
+.demo {
+  container-type: size;
+}
+
+.demoBoard {
+  width: min(88cqh, 92cqw);
+  height: auto;
+  min-width: 0;
 }

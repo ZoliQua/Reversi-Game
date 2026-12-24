@@ -11,11 +11,13 @@ import {
   isKey,
   KeyHelp,
   readJSON,
+  RulesButton,
   SaveBadge,
   shouldIgnoreKey,
   StatPanel,
   TouchHelp,
   useArcadeRun,
+  useDental,
   useImmersive,
   useKitMessages,
   useLang,
@@ -29,6 +31,7 @@ import {
   type OverlayAction,
 } from './arcade';
 import { Board } from './components/Board';
+import { DentalToggle } from './components/DentalToggle';
 import { DiscView } from './components/DiscView';
 import { Setup } from './components/Setup';
 import { useAITurn } from './hooks/useAITurn';
@@ -37,6 +40,7 @@ import { counts, legalMoves, type Side } from './logic/board';
 import { initPlay, isAI, moveCursor, playReducer } from './logic/play';
 import { humanOutcome, MAX_SCORE, reversiScore } from './logic/scoring';
 import { isReversiSession, isSide, OPPONENTS, SESSION_SCHEMA, toSession, type Opponent, type ReversiSession } from './logic/session';
+import { useRulesSections } from './rules';
 import styles from './ReversiGame.module.css';
 
 const GAME = 'reversi' as const;
@@ -98,6 +102,8 @@ export function ReversiGame(props: ArcadeGameProps = {}) {
   const k = useKitMessages();
   const [lang] = useLang();
   const num = useCallback((n: number) => formatNumber(n, lang), [lang]);
+  const [dental] = useDental();
+  const rulesSections = useRulesSections();
 
   const restoredEnv = useRestoredSession<ReversiSession>(GAME, SESSION_SCHEMA, isReversiSession);
   // A finished game is never resumed: it has already been recorded.
@@ -256,6 +262,11 @@ export function ReversiGame(props: ArcadeGameProps = {}) {
     setShowResult(true);
   }, []);
 
+  // Opening the rules pauses a live game; closing them leaves it paused.
+  const onRulesOpen = useCallback((open: boolean) => {
+    if (open) setPhase((p) => (p === 'live' ? 'paused' : p));
+  }, []);
+
   const discardSave = useCallback(() => {
     clearSession(GAME);
     applySetup(opponent, human);
@@ -374,10 +385,10 @@ export function ReversiGame(props: ArcadeGameProps = {}) {
   // ── View ───────────────────────────────────────────────────
   const describe = useCallback(
     (sq: number, disc: Side | null, f: { legal: boolean; last: boolean }) => {
-      const what = [disc ? t(disc === 'dark' ? 'cellDark' : 'cellLight') : t('cellEmpty'), f.legal && t('cellLegal'), f.last && t('cellLast')].filter(Boolean);
+      const what = [disc ? t(disc === 'dark' ? (dental ? 'cellDarkDental' : 'cellDark') : dental ? 'cellLightDental' : 'cellLight') : t('cellEmpty'), f.legal && t('cellLegal'), f.last && t('cellLast')].filter(Boolean);
       return t('cellLabel', { r: Math.floor(sq / 8) + 1, c: (sq % 8) + 1, what: what.join(', ') });
     },
-    [t],
+    [t, dental],
   );
 
   const best = Math.max(stats.best, score);
@@ -540,6 +551,7 @@ export function ReversiGame(props: ArcadeGameProps = {}) {
               </button>
             </div>
             <div className={styles.tools}>
+              <RulesButton sections={rulesSections} gameId={GAME} onOpenChange={onRulesOpen} hotkey={false} />
               {opponent === 'easy' && (
                 <button type="button" className="arc-btn" onClick={undo} disabled={!interactive || play.past.length === 0}>
                   {t('undo')}
@@ -557,6 +569,14 @@ export function ReversiGame(props: ArcadeGameProps = {}) {
             <h2 className="arc-panel__title">{t('panelSetup')}</h2>
             <Setup opponent={opponent} human={human} onChange={changeSetup} />
             <p className={styles.note}>{note}</p>
+            {dental && <p className={styles.note}>{t('noteDental')}</p>}
+          </section>
+
+          <section className="arc-panel">
+            <h2 className="arc-panel__title">{t('panelSettings')}</h2>
+            <div className={styles.settings}>
+              <DentalToggle />
+            </div>
           </section>
 
           <section className="arc-panel">
