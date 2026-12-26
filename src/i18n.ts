@@ -159,7 +159,7 @@ const hu: Record<ReversiMessageKey, string> = {
   rulesDiagramLabelDental: 'Ábra, két kis tábla. Balra: lépés előtt egy-egy szuvas fog vár két ép fogakból álló sor végén, az egyik soron, a másik átlón. Jobbra: a sorok mellé letett szuvas fog mindkét sor minden ép fogát egyszerre szuvassá teszi.',
   rulesDiagramCaption: 'Egy lépés egy sort és egy átlót is átfordíthat: a letett korong és egy másik sötét korong között minden világos korongsor sötétre fordul.',
   rulesDiagramCaptionDental: 'Egy lépés egy sort és egy átlót is megronthat: a letett szuvas fog és egy másik szuvas fog között minden ép fogsor szuvassá válik.',
-  rulesPlayKeys: 'Kattints egy ponttal jelölt mezőre, vagy mozgasd a kurzort a nyilakkal, és nyomj Szóközt vagy Entert. Az Esc vagy a P szüneteltet, a U visszavon (csak könnyű szinten), az R új játékot indít.',
+  rulesPlayKeys: 'Kattints egy ponttal jelölt mezőre, vagy mozgasd a kurzort a nyilakkal, és nyomj Szóközt vagy Entert. Az Esc vagy a P szüneteltet, az U visszavon (csak könnyű szinten), az R új játékot indít.',
   rulesPlayTouch: 'Koppints egy ponttal jelölt mezőre a korong lerakásához.',
   rulesFlip: 'Minden lépésnek fordítania kell: úgy tedd le a korongot, hogy egyenes vonalban (sor, oszlop vagy átló) ellenfél-korongok álljanak közte és egy saját korongod között. Minden ilyen sor egyszerre fordul át. Csak a ponttal jelölt mezők szabályosak.',
   rulesPass: 'Aki nem tud szabályosan lépni, passzol, és a másik folytatja. A passzt szöveg jelzi a tábla fölött.',
