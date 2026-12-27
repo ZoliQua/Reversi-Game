@@ -67,11 +67,11 @@ function readSetup(): { opponent: Opponent; human: Side } {
   return { opponent, human };
 }
 
-/** Elements that answer Space / Enter themselves; the global hotkeys leave them alone. */
+/** Elements that answer Space / Enter themselves; the global hotkeys leave them alone. A disabled button answers nothing. */
 function handlesActivationKeys(target: EventTarget | null): boolean {
   const el = target as HTMLElement | null;
   if (!el || typeof el.tagName !== 'string') return false;
-  return el.tagName === 'BUTTON' || el.tagName === 'SUMMARY' || (el.tagName === 'A' && el.hasAttribute('href'));
+  return (el.tagName === 'BUTTON' && !(el as HTMLButtonElement).disabled) || el.tagName === 'SUMMARY' || (el.tagName === 'A' && el.hasAttribute('href'));
 }
 
 /**
@@ -571,7 +571,7 @@ export function ReversiGame(props: ArcadeGameProps = {}) {
 
           <section className="arc-panel">
             <h2 className="arc-panel__title">{t('panelSetup')}</h2>
-            <Setup opponent={opponent} human={human} onChange={changeSetup} />
+            <Setup opponent={opponent} human={human} onChange={changeSetup} disabled={pending !== null} />
             <p className={styles.note}>{note}</p>
             {dental && <p className={styles.note}>{t('noteDental')}</p>}
           </section>
