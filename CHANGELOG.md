@@ -16,6 +16,11 @@ All notable changes to this project are documented here. The format follows
 - German start card: "Du spielst Dunkel/Hell" (nouns capitalised); Hungarian subtitle reads naturally ("foglald el a táblát").
 - Screen readers hear the side names with the disc counts ("Dark: 12 – Light: 20").
 - Stat labels no longer clip at 375 px in Hungarian and German ("Korong", "Rekord").
+- Vendored kit (`src/arcade/`) updated: on phones (up to 640 px) a long stat label wraps to two lines and its column widens to
+  fit it, instead of being cut off with an ellipsis; the German “best” label is “Rekord” (“Bestwert” was cut off at 375 px).
+- Enter did not confirm “Start over?” when it was opened with the keyboard from an opponent or colour button: the focused
+  button stayed active and kept the key, so Enter only clicked it again. The setup buttons are now locked while the card
+  waits, like the New game button, and a disabled button passes the key on to the card.
 
 ## [1.0.0] - 2026-12-24
 
