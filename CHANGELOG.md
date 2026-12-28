@@ -6,12 +6,14 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
-## [1.0.1] - 2026-12-27
+## [1.0.1] - 2026-12-28
 
 ### Fixed
 - Hard AI: a timed-out endgame solve no longer leaves the shared search board corrupted, so the fallback search sees the real
   position; the fallback also stays within the original time budget instead of adding half of it again.
 - The game-over status shows the result at once under the board instead of keeping the last "passes" banner until the result card appears.
+  Only the pass banner is a live region, so screen readers hear the result once, from the result card, not first from the line
+  under the board and then again from the card.
 - Two-player games are recorded from the first player's side (dark), not from a leftover colour choice.
 - German start card: "Du spielst Dunkel/Hell" (nouns capitalised); Hungarian subtitle reads naturally ("foglald el a táblát").
 - Screen readers hear the side names with the disc counts ("Dark: 12 – Light: 20").
